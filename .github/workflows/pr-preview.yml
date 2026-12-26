@@ -1,0 +1,24 @@
+name: PR preview
+
+on:
+  pull_request:
+    # `closed` must be listed, or previews are never removed.
+    types: [opened, reopened, synchronize, closed]
+    paths:
+      - 'apps/website/**'
+      - 'package.json'
+      - 'bun.lock'
+      - '.github/workflows/pr-preview.yml'
+
+permissions: {}
+
+jobs:
+  preview:
+    uses: repobuddy/.github/.github/workflows/bun-pages-preview.yml@v2
+    permissions:
+      contents: write # push to gh-pages
+      pull-requests: write # the preview comment
+    with:
+      publish-dir: apps/website/dist
+      build-command: bun run web build
+      node-version: '22'
